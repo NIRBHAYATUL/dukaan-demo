@@ -48,7 +48,7 @@ Error generating stack: `+e.message+`
       const cover=solid/total;
       const bw=(maxX-minX)/cw,bh=(maxY-minY)/ch;
       window.__cut=JSON.stringify({cover:Math.round(cover*100)/100,bw:Math.round(bw*100)/100,bh:Math.round(bh*100)/100,ms:res.runMs});
-      if(cover<.05||cover>.9||bw<.18||bh<.18||window.__qOk!==!0){g(null);return}
+      if(cover<.05||cover>.9||bw<.18||bh<.18||window.__qOk!==!0){window.__studioFail=(window.__studioFail||0)+1;window.__studioOff=!0;setStu(`AI photo: fail (guard `+Math.round(cover*100)+`%) · fallback lagaya`);g(null);const fb=await fallbackShot(e);if(fb&&xe.current===t){Sn(fb);window.__ph=fb;try{localStorage.setItem(`__ph_tmp`,fb)}catch(_e){}}return}
       const out=document.createElement(`canvas`);
       out.width=1000;out.height=1000;
       const ox=out.getContext(`2d`);
