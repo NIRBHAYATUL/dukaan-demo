@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "2.4",
-  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v2.4/bahu-beti-v2.4.apk",
-  "notes": "Naya simple app: sirf ek home screen (product list + search) aur edit page. Har product par Kharida (purchase) | margin % (green/red) | Bechna (selling) aur neeche MRP. Billing, udhaar, stock units, count sab hataya. Settings me key section nahi. Photo se AI naam/brand/size/price bharta hai.",
+  "versionCode": 15,
+  "versionName": "2.5",
+  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v2.5/bahu-beti-v2.5.apk",
+  "notes": "Ek hi home screen: product list + search. Har product par Kharida | margin % | Bechna, neeche MRP. Billing, udhaar, stock units, count, filter chips, bottom nav sab hata diye. Settings me key section nahi. Photo se AI naam/brand/size/price bharta hai.",
   "size": 83293,
-  "md5": "62ab49539a30655fc1de7ad7f70fefa9"
+  "md5": "72e23b3bf09363aceacf9d2e4a291635"
 }
