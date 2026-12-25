@@ -26,6 +26,7 @@ Error generating stack: `+e.message+`
 (function(){
   (async function(){
     try{
+      await n.catch(()=>0);
       const src=window.__ph;
       if(!src||src.length<1e3)return;
       const im=new Image();
