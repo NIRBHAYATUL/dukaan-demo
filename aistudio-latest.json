@@ -1,8 +1,8 @@
 {
   "versionCode": 16,
   "versionName": "2.6",
-  "apkUrl": "https://nirbhayatul.github.io/dukaan-demo/bahu-beti-v2.6.apk",
-  "notes": "Ab app har baar kholne par site se taaza version load karta hai (WebView cache band). Do page: home list + alag edit page. MRP hata diya, row me margin ab '+50% · ₹150'. Photo save hoti hai.",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v2.6.apk",
+  "notes": "Har baar app kholne par site se taaza build load hota hai (WebView cache band, resume par reload). Do page: home list + alag edit page. MRP hataya, row me margin ab '+50% · ₹150'. Photo save hoti hai.",
   "size": 83293,
   "md5": "26784a5f5ce15323ab404efc886ceb18"
 }
