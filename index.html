@@ -26,10 +26,8 @@ Error generating stack: `+e.message+`
 (function(){
   (async function(){
     try{
-      const src=window.__ph||(cn.current&&cn.current.__du);
-      if(!src||src.length<1e3)return;
       const im=new Image();
-      im.src=src;
+      im.src=URL.createObjectURL(e);
       await im.decode();
       if(xe.current!==t)return;
       g(`फोटो साफ़ हो रही है…`);
