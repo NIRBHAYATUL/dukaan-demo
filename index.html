@@ -166,6 +166,64 @@ function bbUpgPump(){
     })(id);
   }
 }
+
+/* ---- pixel gate: free, no API. Runs in the browser on the image the row already shows. ---- */
+function bbPix(url){
+  return new Promise(function(res){
+    var done=false, t=setTimeout(function(){ if(!done){done=true;res({ok:false,why:'timeout'});} },9000);
+    var im=new Image();
+    im.crossOrigin='anonymous';
+    im.onload=function(){
+      if(done)return; done=true; clearTimeout(t);
+      try{
+        var w=im.naturalWidth||0,h=im.naturalHeight||0;
+        if(!w||!h){return res({ok:false,why:'nometa'});}
+        var S=180, sc=Math.min(1,S/Math.max(w,h));
+        var cw=Math.max(8,Math.round(w*sc)), ch=Math.max(8,Math.round(h*sc));
+        var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+        var cx=cv.getContext('2d'); cx.drawImage(im,0,0,cw,ch);
+        var d=cx.getImageData(0,0,cw,ch).data;
+        var band=Math.max(2,Math.round(Math.min(cw,ch)*0.05));
+        var bn=0,bw=0,en=0,eb=0;
+        for(var y=0;y<ch;y++){
+          for(var x=0;x<cw;x++){
+            var i=(y*cw+x)*4;
+            var wht=(d[i]>235&&d[i+1]>235&&d[i+2]>235);
+            var inB=(x<band||x>=cw-band||y<band||y>=ch-band);
+            if(inB){bn++; if(wht)bw++;}
+            var onE=(x===0||y===0||x===cw-1||y===ch-1);
+            if(onE){en++; if(!wht)eb++;}
+          }
+        }
+        var white=bn?bw/bn:0, bleed=en?eb/en:0, asp=w/h, minD=Math.min(w,h);
+        var ok=(minD>=600)&&(asp>=0.6&&asp<=1.7)&&(white>=0.72)&&(bleed<=0.18);
+        res({ok:ok,white:Math.round(white*100)/100,minD:minD,asp:Math.round(asp*100)/100,bleed:Math.round(bleed*100)/100});
+      }catch(e){ res({ok:false,why:'cors'}); }
+    };
+    im.onerror=function(){ if(!done){done=true;clearTimeout(t);res({ok:false,why:'load'});} };
+    im.src=url;
+  });
+}
+window.__bbPix=bbPix;
+function bbPixClear(id,px){
+  var changed=false;
+  try{
+    window.__bbSet(function(st){
+      if(!st||!st.products)return st;
+      var ps=st.products.map(function(p){
+        if(!p||p.id!==id)return p;
+        if(p.photoSrc!=='net')return p;
+        changed=true;
+        return Object.assign({},p,{photoLow:0,updatedAt:Date.now(),
+          pixW:px.white,pixM:px.minD,pixA:px.asp,pixB:px.bleed});
+      });
+      return Object.assign({},st,{products:ps});
+    });
+  }catch(e){}
+  if(changed&&window.__bbPush){try{window.__bbPush()}catch(e){}}
+  window.__bbPixDone=(window.__bbPixDone||0)+(changed?1:0);
+}
+
 function bbUpgSweep(){
   try{
     var shop=window.__bbShop;
@@ -177,9 +235,14 @@ function bbUpgSweep(){
       if(Number(p.photoLow)!==1)continue;
       if(bbUpgSeen[p.id])continue;
       bbUpgSeen[p.id]=1;
-      bbUpgQ.push(p.id);
+      (function(theId,theUrl){
+        if(!theUrl){ bbUpgQ.push(theId); bbUpgPump(); return; }
+        bbPix(theUrl).then(function(px){
+          if(px&&px.ok){ bbPixClear(theId,px); return; }
+          bbUpgQ.push(theId); bbUpgPump();
+        })['catch'](function(){ bbUpgQ.push(theId); bbUpgPump(); });
+      })(p.id,p.photoUrl);
     }
-    bbUpgPump();
   }catch(e){}
 }
 window.__bbUpgradeSweep=bbUpgSweep;
