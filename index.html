@@ -172,6 +172,7 @@ function bbPix(url){
   return new Promise(function(res){
     var done=false, t=setTimeout(function(){ if(!done){done=true;res({ok:false,why:'timeout'});} },9000);
     var im=new Image();
+    var triedProxy=0;
     im.crossOrigin='anonymous';
     im.onload=function(){
       if(done)return; done=true; clearTimeout(t);
@@ -198,9 +199,24 @@ function bbPix(url){
         var white=bn?bw/bn:0, bleed=en?eb/en:0, asp=w/h, minD=Math.min(w,h);
         var ok=(minD>=600)&&(asp>=0.6&&asp<=1.7)&&(white>=0.72)&&(bleed<=0.18);
         res({ok:ok,white:Math.round(white*100)/100,minD:minD,asp:Math.round(asp*100)/100,bleed:Math.round(bleed*100)/100});
-      }catch(e){ res({ok:false,why:'cors'}); }
+      }catch(e){
+        if(!triedProxy&&/^https?:/.test(url)){
+          triedProxy=1;
+          bbPix('https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=300').then(res);
+          return;
+        }
+        res({ok:false,why:'cors'});
+      }
     };
-    im.onerror=function(){ if(!done){done=true;clearTimeout(t);res({ok:false,why:'load'});} };
+    im.onerror=function(){
+      if(done)return; done=true; clearTimeout(t);
+      if(!triedProxy&&/^https?:/.test(url)){
+        triedProxy=1;
+        bbPix('https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=300').then(res);
+        return;
+      }
+      res({ok:false,why:'load'});
+    };
     im.src=url;
   });
 }
