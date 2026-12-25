@@ -197,12 +197,18 @@ function bbPix(url){
           }
         }
         var white=bn?bw/bn:0, bleed=en?eb/en:0, asp=w/h, minD=Math.min(w,h);
-        var ok=(minD>=600)&&(asp>=0.6&&asp<=1.7)&&(white>=0.72)&&(bleed<=0.18);
-        res({ok:ok,white:Math.round(white*100)/100,minD:minD,asp:Math.round(asp*100)/100,bleed:Math.round(bleed*100)/100});
+        var tot=cw*ch, nonw=0;
+        for(var q=0;q<tot;q++){
+          var qi=q*4;
+          if(!(d[qi]>235&&d[qi+1]>235&&d[qi+2]>235)) nonw++;
+        }
+        var content=tot?nonw/tot:0;
+        var ok=(minD>=600)&&(asp>=0.6&&asp<=1.7)&&(white>=0.72)&&(bleed<=0.18)&&(content>=0.12&&content<=0.85);
+        res({ok:ok,white:Math.round(white*100)/100,minD:minD,asp:Math.round(asp*100)/100,bleed:Math.round(bleed*100)/100,content:Math.round(content*100)/100});
       }catch(e){
         if(!triedProxy&&/^https?:/.test(url)){
           triedProxy=1;
-          bbPix('https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=300').then(res);
+          bbPix('https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=1200').then(res);
           return;
         }
         res({ok:false,why:'cors'});
@@ -212,7 +218,7 @@ function bbPix(url){
       if(done)return; done=true; clearTimeout(t);
       if(!triedProxy&&/^https?:/.test(url)){
         triedProxy=1;
-        bbPix('https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=300').then(res);
+        bbPix('https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=1200').then(res);
         return;
       }
       res({ok:false,why:'load'});
@@ -231,7 +237,7 @@ function bbPixClear(id,px){
         if(p.photoSrc!=='net')return p;
         changed=true;
         return Object.assign({},p,{photoLow:0,updatedAt:Date.now(),
-          pixW:px.white,pixM:px.minD,pixA:px.asp,pixB:px.bleed});
+          pixW:px.white,pixM:px.minD,pixA:px.asp,pixB:px.bleed,pixC:px.content});
       });
       return Object.assign({},st,{products:ps});
     });
