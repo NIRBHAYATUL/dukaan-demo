@@ -1,8 +1,8 @@
 {
- "versionCode": 19,
- "versionName": "2.9",
- "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v2.9.apk",
- "notes": "Photo par AI ki haalat dikhti hai (kitni koshish, kitna time, naam mila ya nahi, aur code). Naam khaali ho to 'Fir padhein' button. Save par sahi wajah dikhti hai. Shreni list uske naam se; AI usi list me se chunta hai.",
- "size": 83293,
- "md5": "cac60b1edb29432649c9155176161c59"
+ "versionCode": 20,
+ "versionName": "3.0",
+ "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v3.0.apk",
+ "notes": "Launcher icon ab dukaan ka asli logo (Bahu Beti round mark) hai, BB text nahi - har density aur adaptive icon ke saath. Baaki: shreni list uske naam se, AI photo se naam/brand/MRP bharta hai, AI status line photo ke neeche.",
+ "size": 472874,
+ "md5": "ee002a2cd4401e4e016f505c914c214f"
 }
