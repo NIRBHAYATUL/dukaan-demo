@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "2.6",
-  "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v2.6.apk",
-  "notes": "Har baar app kholne par site se taaza build load hota hai (WebView cache band, resume par reload). Do page: home list + alag edit page. MRP hataya, row me margin ab '+50% · ₹150'. Photo save hoti hai.",
-  "size": 83293,
-  "md5": "26784a5f5ce15323ab404efc886ceb18"
+ "versionCode": 17,
+ "versionName": "2.7",
+ "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v2.7.apk",
+ "notes": "Bill/ginti/udhaar/aaj/restock screens code se hata diye. Back button: edit page par back = list, list par back = app band. Camera/gallery se wapas aane par form band nahi hota (resume par reload band).",
+ "size": 83293,
+ "md5": "cee9ddb5e02e9f5d3c71449034db6581"
 }
