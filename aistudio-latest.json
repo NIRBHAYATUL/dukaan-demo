@@ -1,8 +1,8 @@
 {
- "versionCode": 17,
- "versionName": "2.7",
- "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v2.7.apk",
- "notes": "Bill/ginti/udhaar/aaj/restock screens code se hata diye. Back button: edit page par back = list, list par back = app band. Camera/gallery se wapas aane par form band nahi hota (resume par reload band).",
+ "versionCode": 18,
+ "versionName": "2.8",
+ "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v2.8.apk",
+ "notes": "Shreni (category) list ab aapke hisaab se: 36 naam, search ke saath chunne wali list, nayi shreni jodna/naam badalna/hatana. Photo se AI 1600px par padhta hai, 3 koshish, aur naam na mile to saaf 'Naam check karein' + 'Fir padhein' dikhta hai (koi 'Makeup item' nahi banta).",
  "size": 83293,
- "md5": "cee9ddb5e02e9f5d3c71449034db6581"
+ "md5": "5a725b5d8cc96e7496b189451dc70ef5"
 }
