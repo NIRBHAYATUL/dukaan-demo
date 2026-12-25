@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "2.0",
-  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v2.0/bahu-beti-v2.0.apk",
-  "notes": "MRP AI se andaza bharta hai (check karein), size/MRP/selling price pack se, khaali price par — dikhta hai, AI down ho to saaf message aur 60s tak spinner. Saara AI hamare server route se.",
+  "versionCode": 12,
+  "versionName": "2.2",
+  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v2.2/bahu-beti-v2.2.apk",
+  "notes": "Stock item par tap karke ab poora edit sheet khulta hai (naam, brand, category, size, MRP, selling price, cost, quantity, expiry) - price theek kar sakte hain. Item photo ab crop nahi hoti: gradient background par poora product dikhta hai, thumbnail bada. MRP AI andaza + label, khaali price par —, AI down par saaf message.",
   "size": 83293,
-  "md5": "9fa984575e17101a2dfd77fb59dafe11"
+  "md5": "e121d53a17db47bc8642fc60f527491e"
 }
