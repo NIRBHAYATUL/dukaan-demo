@@ -69,8 +69,6 @@ document.getElementById('go').onclick = async () => {
     log('module loaded in ' + Math.round(performance.now() - tImp) + ' ms');
     const tRun = performance.now();
     const out = await mod.removeBackground(blob, {
-      publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
-      model: 'isnet_quint8',
       output: { format: 'image/png' },
       progress: (key, cur, total) => {
         if (key.startsWith('fetch')) document.getElementById('stat').textContent = 'download ' + Math.round(cur / 1048576) + '/' + Math.round(total / 1048576) + ' MB';
