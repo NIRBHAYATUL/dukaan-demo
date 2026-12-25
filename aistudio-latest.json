@@ -1,8 +1,8 @@
 {
- "versionCode": 20,
- "versionName": "3.0",
- "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v3.0.apk",
- "notes": "Launcher icon ab dukaan ka asli logo (Bahu Beti round mark) hai, BB text nahi - har density aur adaptive icon ke saath. Baaki: shreni list uske naam se, AI photo se naam/brand/MRP bharta hai, AI status line photo ke neeche.",
+ "versionCode": 21,
+ "versionName": "3.1",
+ "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v3.1.apk",
+ "notes": "Photo ab hamesha saaf packshot banti hai: model ka cutout guard se pass ho to wahi, warna crop+gradient fallback - kabhi kacchi photo nahi. Photo ke neeche AI photo ki line (model load, seconds, fail + Dobara try). Launcher icon asli Bahu Beti logo.",
  "size": 472874,
- "md5": "ee002a2cd4401e4e016f505c914c214f"
+ "md5": "81cd50bc32bf84e2370793eb2ea500f3"
 }
