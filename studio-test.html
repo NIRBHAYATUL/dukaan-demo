@@ -65,7 +65,7 @@ document.getElementById('go').onclick = async () => {
     const blob = await loadSample();
     log('sample ' + blob.size + ' bytes');
     const tImp = performance.now();
-    const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/dist/browser.mjs');
+    const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
     log('module loaded in ' + Math.round(performance.now() - tImp) + ' ms');
     const tRun = performance.now();
     const out = await mod.removeBackground(blob, {
