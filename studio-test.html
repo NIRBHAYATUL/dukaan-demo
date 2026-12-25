@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio cutout test</title>
+<style>
+  body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:#f6f2f3;color:#221a1d}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px}
+  h1{font-size:18px;margin:0 0 10px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+  .card{background:#fff;border:1px solid #e6dfe1;border-radius:14px;padding:10px}
+  .card img{display:block;width:300px;height:300px;object-fit:contain;background:#fff}
+  .lbl{font-size:12px;font-weight:700;color:#8a1b3d;margin-bottom:6px}
+  #log{white-space:pre-wrap;font:12px/1.4 ui-monospace,monospace;background:#fff;border:1px solid #e6dfe1;border-radius:12px;padding:10px;margin-top:12px}
+  button{font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #8a1b3d;background:#8a1b3d;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Studio cutout test — @imgly/background-removal</h1>
+  <div class="row">
+    <div class="card"><div class="lbl">BEFORE (original)</div><img id="before" alt="before"></div>
+    <div class="card"><div class="lbl">CUTOUT (model)</div><img id="after" alt="after"></div>
+    <div class="card"><div class="lbl">COMPOSITE (1000x1000)</div><img id="comp" alt="composite"></div>
+  </div>
+  <p><button id="go">Run cutout</button> <span id="stat"></span></p>
+  <div id="log">idle</div>
+</div>
+<script type="module">
+const SAMPLE = "/p1.jpg";
+const log = (m) => { document.getElementById('log').textContent += "\n" + m; };
+const t0 = performance.now();
+const before = document.getElementById('before');
+
+async function loadSample() {
+  const r = await fetch(SAMPLE, { cache: 'reload' });
+  const b = await r.blob();
+  before.src = URL.createObjectURL(b);
+  return b;
+}
+
+async function composite(pngBlob) {
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(pngBlob); });
+  const c = document.createElement('canvas'); c.width = 1000; c.height = 1000;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 1000);
+  g.addColorStop(0, '#f7f7f8'); g.addColorStop(.55, '#fdfdfd'); g.addColorStop(1, '#efeff1');
+  x.fillStyle = g; x.fillRect(0, 0, 1000, 1000);
+  const k = Math.min(1000 / img.width, 1000 / img.height) * .84;
+  const w = img.width * k, h = img.height * k, dx = (1000 - w) / 2, dy = (1000 - h) / 2 - 8, gy = dy + h - 6;
+  const sg = x.createRadialGradient(500, gy, 0, 500, gy, Math.max(1, w * .46));
+  sg.addColorStop(0, 'rgba(27,18,20,0.16)'); sg.addColorStop(.55, 'rgba(27,18,20,0.07)'); sg.addColorStop(1, 'rgba(27,18,20,0)');
+  x.save(); x.translate(500, gy); x.scale(1, .17); x.translate(-500, -gy); x.fillStyle = sg; x.fillRect(0, gy - w * .5, 1000, w); x.restore();
+  x.drawImage(img, dx, dy, w, h);
+  const url = c.toDataURL('image/jpeg', .88);
+  document.getElementById('comp').src = url;
+  return url.length;
+}
+
+document.getElementById('go').onclick = async () => {
+  document.getElementById('log').textContent = 'starting';
+  document.getElementById('stat').textContent = 'running…';
+  try {
+    const blob = await loadSample();
+    log('sample ' + blob.size + ' bytes');
+    const tImp = performance.now();
+    const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/dist/browser.mjs');
+    log('module loaded in ' + Math.round(performance.now() - tImp) + ' ms');
+    const tRun = performance.now();
+    const out = await mod.removeBackground(blob, {
+      publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
+      model: 'isnet_quint8',
+      output: { format: 'image/png' },
+      progress: (key, cur, total) => {
+        if (key.startsWith('fetch')) document.getElementById('stat').textContent = 'download ' + Math.round(cur / 1048576) + '/' + Math.round(total / 1048576) + ' MB';
+      }
+    });
+    const runMs = Math.round(performance.now() - tRun);
+    log('cutout done in ' + runMs + ' ms, png ' + out.size + ' bytes');
+    document.getElementById('after').src = URL.createObjectURL(out);
+    const clen = await composite(out);
+    log('composite jpeg ' + clen + ' chars');
+    document.getElementById('stat').textContent = 'done in ' + Math.round((performance.now() - t0) / 1000) + ' s total, model run ' + runMs + ' ms';
+  } catch (e) {
+    log('FAILED: ' + (e && e.message || e));
+    document.getElementById('stat').textContent = 'failed';
+  }
+};
+loadSample().then(() => log('sample ready'));
+</script>
+</body>
+</html>
