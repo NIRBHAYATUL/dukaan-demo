@@ -1,8 +1,8 @@
 {
- "versionCode": 18,
- "versionName": "2.8",
- "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v2.8.apk",
- "notes": "Shreni (category) list ab aapke hisaab se: 36 naam, search ke saath chunne wali list, nayi shreni jodna/naam badalna/hatana. Photo se AI 1600px par padhta hai, 3 koshish, aur naam na mile to saaf 'Naam check karein' + 'Fir padhein' dikhta hai (koi 'Makeup item' nahi banta).",
+ "versionCode": 19,
+ "versionName": "2.9",
+ "apkUrl": "https://cdn.jsdelivr.net/gh/NIRBHAYATUL/dukaan-demo@main/bahu-beti-v2.9.apk",
+ "notes": "Photo par AI ki haalat dikhti hai (kitni koshish, kitna time, naam mila ya nahi, aur code). Naam khaali ho to 'Fir padhein' button. Save par sahi wajah dikhti hai. Shreni list uske naam se; AI usi list me se chunta hai.",
  "size": 83293,
- "md5": "5a725b5d8cc96e7496b189451dc70ef5"
+ "md5": "cac60b1edb29432649c9155176161c59"
 }
