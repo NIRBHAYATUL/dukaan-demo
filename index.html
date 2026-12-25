@@ -45,7 +45,7 @@ Error generating stack: `+e.message+`
       const cover=solid/total;
       const bw=(maxX-minX)/cw,bh=(maxY-minY)/ch;
       window.__cut=JSON.stringify({cover:Math.round(cover*100)/100,bw:Math.round(bw*100)/100,bh:Math.round(bh*100)/100,ms:res.runMs});
-      if(cover<.05||cover>.9||bw<.18||bh<.18){g(null);return}
+      if(cover<.05||cover>.9||bw<.18||bh<.18||window.__qOk!==!0){g(null);return}
       const out=document.createElement(`canvas`);
       out.width=1000;out.height=1000;
       const ox=out.getContext(`2d`);
@@ -63,7 +63,6 @@ Error generating stack: `+e.message+`
       if(!url||url.length<1e3)return;
       window.__ph=url;
       try{localStorage.setItem(`__ph_tmp`,url)}catch(_e){}
-      if(window.__qOk!==!0){g(null);return}
       window.__cutDone=!0;
       const target=oe?oe.id:window.__lastItemId;
       if(target)r(target,{photoUrl:url});
