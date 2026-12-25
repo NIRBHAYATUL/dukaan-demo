@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "2.5",
-  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v2.5/bahu-beti-v2.5.apk",
-  "notes": "Ek hi home screen: product list + search. Har product par Kharida | margin % | Bechna, neeche MRP. Billing, udhaar, stock units, count, filter chips, bottom nav sab hata diye. Settings me key section nahi. Photo se AI naam/brand/size/price bharta hai.",
+  "versionCode": 16,
+  "versionName": "2.6",
+  "apkUrl": "https://nirbhayatul.github.io/dukaan-demo/bahu-beti-v2.6.apk",
+  "notes": "Ab app har baar kholne par site se taaza version load karta hai (WebView cache band). Do page: home list + alag edit page. MRP hata diya, row me margin ab '+50% · ₹150'. Photo save hoti hai.",
   "size": 83293,
-  "md5": "72e23b3bf09363aceacf9d2e4a291635"
+  "md5": "26784a5f5ce15323ab404efc886ceb18"
 }
