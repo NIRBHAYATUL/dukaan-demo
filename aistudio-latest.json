@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "1.9",
-  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v1.9/bahu-beti-v1.9.apk",
-  "notes": "Naya app: same design jo AI Studio par tha, ab hamare apne build me. MRP AI se andaza bharta hai (check karein), size/MRP/selling price sab pack se, aur saara AI hamare server route se chalta hai.",
+  "versionCode": 10,
+  "versionName": "2.0",
+  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v2.0/bahu-beti-v2.0.apk",
+  "notes": "MRP AI se andaza bharta hai (check karein), size/MRP/selling price pack se, khaali price par — dikhta hai, AI down ho to saaf message aur 60s tak spinner. Saara AI hamare server route se.",
   "size": 83293,
-  "md5": "ef7acc87013090dd1236a99252a944ad"
+  "md5": "9fa984575e17101a2dfd77fb59dafe11"
 }
