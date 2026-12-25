@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "2.2",
-  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v2.2/bahu-beti-v2.2.apk",
-  "notes": "Stock item par tap karke ab poora edit sheet khulta hai (naam, brand, category, size, MRP, selling price, cost, quantity, expiry) - price theek kar sakte hain. Item photo ab crop nahi hoti: gradient background par poora product dikhta hai, thumbnail bada. MRP AI andaza + label, khaali price par —, AI down par saaf message.",
+  "versionCode": 13,
+  "versionName": "2.3",
+  "apkUrl": "https://github.com/NIRBHAYATUL/dukaan-demo/releases/download/v2.3/bahu-beti-v2.3.apk",
+  "notes": "Edit aur Delete: stock item par tap se poori detail edit hoti hai (naam, brand, category, size, MRP, selling, cost, qty, expiry) aur usi sheet me Delete item (confirm ke saath). MRP AI andaza + label, khaali price par —, AI down par saaf message.",
   "size": 83293,
-  "md5": "e121d53a17db47bc8642fc60f527491e"
+  "md5": "0828634bb231c95592ec316b9b6db8b2"
 }
